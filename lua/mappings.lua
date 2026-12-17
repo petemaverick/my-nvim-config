@@ -37,6 +37,5 @@ map("n", "<leader>t", function()
   }
 end, { desc = "Toggle floating terminal" })
 
--- LSP navigation
-map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-map("n", "gI", vim.lsp.buf.implementation, { desc = "Go to implementation" })
+-- LSP navigation (gd / gI / gr / gy, hierarchy, rename) is bound per-buffer in
+-- lua/configs/lsp_keymaps.lua so it overrides nvchad's LspAttach defaults.
