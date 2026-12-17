@@ -1,11 +1,17 @@
 require "nvchad.mappings"
 
+-- Do not use Tab or Shift-Tab to switch between buffers.
+pcall(vim.keymap.del, "n", "<Tab>")
+pcall(vim.keymap.del, "n", "<S-Tab>")
+
 local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "kl", "<ESC>")
 map("i", "kl", "<ESC>")
 
+vim.keymap.set('n', '<S-h>', '<cmd>bprevious<CR>', { desc = 'Prev buffer' })
+vim.keymap.set('n', '<S-l>', '<cmd>bnext<CR>', { desc = 'Next buffer' })
 -- File explorer
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle file tree (left)" })
 
