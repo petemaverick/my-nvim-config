@@ -199,6 +199,16 @@ lua/configs/lsp_keymaps.lua   per-buffer IDE keys (gd, gI, gr, rename, ...)
 lua/configs/type_hierarchy.lua  supertypes/subtypes popup
 ```
 
+**Opening a project:** `nvim <dir>` makes `<dir>` the working directory, so the file tree,
+Telescope and terminals all start there. (`nvim <file>` leaves the cwd alone.)
+
+**Python virtualenvs:** pyright is pointed at the project's interpreter automatically.
+It looks for `.venv`, `venv` or `env` upward from the project root (so a venv at the repo
+root works for sub-projects), then falls back to an activated `$VIRTUAL_ENV`, then to
+`python` on `PATH`. To use a different interpreter for the current session:
+`:LspPyrightSetPythonPath /path/to/venv/bin/python`. Imports still flagged after that
+usually mean the package isn't installed in that venv.
+
 Language servers (via mason): html, cssls, pyright, ts_ls, gopls, clangd, rust_analyzer.
 
 **Why the LSP keys are in `lsp_keymaps.lua` and not `mappings.lua`:** NvChad binds
